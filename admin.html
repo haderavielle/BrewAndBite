@@ -510,7 +510,7 @@ verifyAdmin();
   document.getElementById("logoutButton").addEventListener("click", async function() {
   await supabaseClient.auth.signOut();
   adminApp.style.display = "none";
-  adminApp.style.display = "";
+loginScreen.style.display = "flex";
   loginForm.reset();
   loginMessage.textContent = "You have signed out.";
 });
