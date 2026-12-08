@@ -530,14 +530,30 @@ function saveData(key, data) {
   localStorage.setItem(key, JSON.stringify(data));
 }
 
-let menu = loadData("bb_admin_menu", [
-  {id:1,name:"Classic Latte",price:140,category:"Coffee",description:"Smooth espresso with milk"},
-  {id:2,name:"Caramel Macchiato",price:160,category:"Coffee",description:"Espresso with caramel"},
-  {id:3,name:"Americano",price:110,category:"Coffee",description:"Rich black coffee"},
-  {id:4,name:"Iced Chocolate",price:135,category:"Non-Coffee",description:"Chilled chocolate drink"},
-  {id:5,name:"Matcha Latte",price:155,category:"Non-Coffee",description:"Creamy matcha"},
-  {id:6,name:"Butter Croissant",price:95,category:"Pastries",description:"Flaky buttery pastry"}
-]);
+let menu = [];
+  
+async function loadMenuFromSupabase() {
+  const { data, error } = await supabaseClient
+    .from("menu_items")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    alert("Could not load menu items: " + error.message);
+    return;
+  }
+
+  menu = (data || []).map(item => ({
+    id: item.id,
+    name: item.name,
+    price: Number(item.price),
+    category: item.category,
+    description: item.description || ""
+  }));
+
+  renderAll();
+}
+  
 
 let reservations = loadData("bb_admin_reservations", [
   {id:1,name:"Alex Morgan",date:"2026-12-10",guests:2,status:"Pending"},
