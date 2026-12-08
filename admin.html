@@ -270,7 +270,12 @@ th { color:var(--muted); font-weight:600; }
 <main class="main">
 <header class="topbar">
   <h2 id="topTitle">Dashboard</h2>
-  <small>Welcome, Administrator</small>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <small>Welcome, Administrator</small>
+    <button id="logoutButton" class="btn danger" type="button">
+      Sign Out
+    </button>
+  </div>
 </header>
 
 <div class="content">
@@ -446,6 +451,69 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+  const loginScreen = document.getElementById("loginScreen");
+const adminApp = document.getElementById("adminApp");
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+
+async function verifyAdmin() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+
+  if (!session) {
+    loginScreen.style.display = "flex";
+    adminApp.style.display = "none";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", session.user.id)
+    .maybeSingle();
+
+  if (error || !data) {
+    await supabaseClient.auth.signOut();
+    loginScreen.style.display = "flex";
+    adminApp.style.display = "none";
+    loginMessage.textContent = "This account is not an authorized administrator.";
+    return;
+  }
+
+  loginScreen.style.display = "none";
+  adminApp.style.display = "flex";
+}
+
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  loginMessage.textContent = "Signing in...";
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    loginMessage.textContent = error.message;
+    return;
+  }
+
+  await verifyAdmin();
+});
+
+verifyAdmin();
+
+  document.getElementById("logoutButton").addEventListener("click", async function() {
+  await supabaseClient.auth.signOut();
+  adminApp.style.display = "none";
+  loginScreen.style.display = "flex";
+  loginForm.reset();
+  loginMessage.textContent = "You have signed out.";
+});
 
 const $ = id => document.getElementById(id);
 
