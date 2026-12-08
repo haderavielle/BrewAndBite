@@ -8,180 +8,199 @@
 
 <style>
 :root {
-  --brown: #563b2b;
-  --dark: #302016;
-  --cream: #f8f2e9;
-  --gold: #c69a55;
-  --white: #fff;
-  --muted: #89796d;
-  --border: #eadfd2;
-  --green: #427a55;
-  --red: #b34b42;
+  --brown:#563b2b;
+  --dark:#302016;
+  --cream:#f8f2e9;
+  --gold:#c69a55;
+  --white:#fff;
+  --muted:#89796d;
+  --border:#eadfd2;
+  --green:#427a55;
+  --red:#b34b42;
 }
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--cream);
-  color: var(--dark);
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
 }
-button, input, textarea, select { font: inherit; }
-button { cursor: pointer; }
-.layout { display: flex; min-height: 100vh; }
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+.layout { display:flex; min-height:100vh; }
+
 .sidebar {
-  width: 245px;
-  background: var(--dark);
-  color: white;
-  padding: 28px 17px;
-  flex-shrink: 0;
+  width:245px;
+  background:var(--dark);
+  color:white;
+  padding:28px 17px;
+  flex-shrink:0;
 }
 .brand {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  color: #e6bd7d;
-  margin: 0 10px 8px;
+  font-family:Georgia,serif;
+  font-size:25px;
+  color:#e6bd7d;
+  margin:0 10px 8px;
 }
 .brand-sub {
-  color: #c9b7a6;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin: 0 10px 35px;
+  color:#c9b7a6;
+  font-size:11px;
+  letter-spacing:2px;
+  margin:0 10px 35px;
 }
 .nav-label {
-  color: #b5a08c;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  margin: 22px 10px 10px;
+  color:#b5a08c;
+  font-size:11px;
+  letter-spacing:1.5px;
+  margin:22px 10px 10px;
 }
 .nav-btn {
-  display: block;
-  width: 100%;
-  border: 0;
-  color: #e9dfd5;
-  background: transparent;
-  text-align: left;
-  padding: 14px 13px;
-  border-radius: 8px;
-  margin: 5px 0;
-  font-size: 14px;
+  display:block;
+  width:100%;
+  border:0;
+  color:#e9dfd5;
+  background:transparent;
+  text-align:left;
+  padding:14px 13px;
+  border-radius:8px;
+  margin:5px 0;
+  font-size:14px;
 }
-.nav-btn:hover, .nav-btn.active {
-  background: #60432e;
-  color: #f1c987;
+.nav-btn:hover,.nav-btn.active {
+  background:#60432e;
+  color:#f1c987;
 }
-.main { flex: 1; min-width: 0; }
+
+.main { flex:1; min-width:0; }
 .topbar {
-  background: white;
-  padding: 20px 30px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+  background:white;
+  padding:20px 30px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
 }
-.topbar h2 { margin: 0; font-family: Georgia, serif; }
-.topbar small { color: var(--muted); }
-.content { padding: 30px; max-width: 1250px; margin: auto; }
-.page { display: none; }
-.page.active { display: block; }
-.page-heading { margin: 0 0 7px; font: 30px Georgia, serif; }
-.subtitle { color: var(--muted); margin: 0 0 25px; font-size: 14px; }
+.topbar h2 { margin:0; font-family:Georgia,serif; }
+.topbar small { color:var(--muted); }
+.content { padding:30px; max-width:1250px; margin:auto; }
+
+.page { display:none; }
+.page.active { display:block; }
+.page-heading { margin:0 0 7px; font:30px Georgia,serif; }
+.subtitle { color:var(--muted); margin:0 0 25px; font-size:14px; }
+
 .stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
-  margin-bottom: 25px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;
+  margin-bottom:25px;
 }
-.stat, .panel {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 21px;
+.stat,.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:21px;
 }
-.stat small { color: var(--muted); }
-.stat h2 { font-size: 29px; margin: 12px 0 0; color: var(--brown); }
-.panel { margin-bottom: 22px; }
-.panel h3 { margin: 0 0 18px; font: 21px Georgia, serif; }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 550px; }
-th, td {
-  text-align: left;
-  padding: 13px 11px;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
+.stat small { color:var(--muted); }
+.stat h2 { font-size:29px; margin:12px 0 0; color:var(--brown); }
+.panel { margin-bottom:22px; }
+.panel h3 { margin:0 0 18px; font:21px Georgia,serif; }
+
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; min-width:550px; }
+th,td {
+  text-align:left;
+  padding:13px 11px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
 }
-th { color: var(--muted); font-weight: 600; }
+th { color:var(--muted); font-weight:600; }
+
 .btn {
-  border: 0;
-  border-radius: 6px;
-  padding: 10px 15px;
-  font-size: 13px;
-  margin: 3px;
+  border:0;
+  border-radius:6px;
+  padding:10px 15px;
+  font-size:13px;
+  margin:3px;
 }
-.primary { background: var(--brown); color: white; }
-.primary:hover { background: var(--dark); }
-.secondary { background: #eee4d8; color: var(--brown); }
-.danger { background: #f8e4e1; color: var(--red); }
-.success { background: #e2f0e5; color: var(--green); }
-.actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.primary { background:var(--brown); color:white; }
+.primary:hover { background:var(--dark); }
+.secondary { background:#eee4d8; color:var(--brown); }
+.danger { background:#f8e4e1; color:var(--red); }
+.success { background:#e2f0e5; color:var(--green); }
+.actions { display:flex; flex-wrap:wrap; gap:4px; }
+
 .status {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 11px;
-  background: #eee4d8;
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  background:#eee4d8;
 }
-.status.Approved, .status.Confirmed { background: #e2f0e5; color: var(--green); }
-.status.Pending { background: #fff0d7; color: #946522; }
-.status.Rejected { background: #f8e4e1; color: var(--red); }
+.status.Approved,.status.Confirmed {
+  background:#e2f0e5;
+  color:var(--green);
+}
+.status.Pending { background:#fff0d7; color:#946522; }
+.status.Rejected { background:#f8e4e1; color:var(--red); }
+
 .form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
 }
-.field { margin-bottom: 14px; }
-.field label { display: block; font-size: 13px; margin-bottom: 7px; }
-.field input, .field textarea, .field select {
-  width: 100%;
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 7px;
-  padding: 12px;
-  outline: none;
+.field { margin-bottom:14px; }
+.field label {
+  display:block;
+  font-size:13px;
+  margin-bottom:7px;
 }
-.field input:focus, .field textarea:focus { border-color: var(--gold); }
-.field textarea { min-height: 90px; resize: vertical; }
-.empty { color: var(--muted); padding: 18px 0; }
+.field input,.field textarea,.field select {
+  width:100%;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:7px;
+  padding:12px;
+  outline:none;
+}
+.field input:focus,.field textarea:focus,.field select:focus {
+  border-color:var(--gold);
+}
+.field textarea { min-height:90px; resize:vertical; }
+.empty { color:var(--muted); padding:18px 0; }
+
 .note {
-  background: #fff5df;
-  border: 1px solid #eed9aa;
-  color: #745629;
-  padding: 13px;
-  border-radius: 8px;
-  font-size: 12px;
-  line-height: 1.6;
-  margin-bottom: 20px;
+  background:#fff5df;
+  border:1px solid #eed9aa;
+  color:#745629;
+  padding:13px;
+  border-radius:8px;
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:20px;
 }
-.rating { color: #bd8c3e; }
+.rating { color:#bd8c3e; }
+
 @media(max-width:850px) {
-  .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:650px) {
-  .layout { display: block; }
-  .sidebar { width: 100%; padding: 18px 12px; }
-  .brand { font-size: 22px; }
-  .brand-sub { margin-bottom: 15px; }
-  .nav-label { margin-top: 10px; }
+  .layout { display:block; }
+  .sidebar { width:100%; padding:18px 12px; }
+  .brand { font-size:22px; }
+  .brand-sub { margin-bottom:15px; }
+  .nav-label { margin-top:10px; }
   .nav-btn {
-    display: inline-block;
-    width: auto;
-    padding: 11px 12px;
-    margin: 3px 1px;
+    display:inline-block;
+    width:auto;
+    padding:11px 12px;
+    margin:3px 1px;
   }
-  .topbar { padding: 17px; }
-  .content { padding: 18px 13px; }
-  .page-heading { font-size: 26px; }
-  .form-grid { grid-template-columns: 1fr; }
+  .topbar { padding:17px; }
+  .content { padding:18px 13px; }
+  .page-heading { font-size:26px; }
+  .form-grid { grid-template-columns:1fr; }
 }
 </style>
 </head>
@@ -211,6 +230,7 @@ th { color: var(--muted); font-weight: 600; }
 
 <div class="content">
 
+<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
   <h1 class="page-heading">Dashboard Overview</h1>
   <p class="subtitle">Here's what's happening at Brew & Bite.</p>
@@ -247,6 +267,7 @@ th { color: var(--muted); font-weight: 600; }
   </div>
 </section>
 
+<!-- MENU -->
 <section class="page" id="menu">
   <h1 class="page-heading">Menu Management</h1>
   <p class="subtitle">Add, edit, and remove café menu items.</p>
@@ -255,6 +276,7 @@ th { color: var(--muted); font-weight: 600; }
     <h3 id="menuFormTitle">Add New Menu Item</h3>
     <form id="menuForm">
       <input type="hidden" id="menuEditId">
+
       <div class="form-grid">
         <div class="field">
           <label for="itemName">Item Name</label>
@@ -277,6 +299,7 @@ th { color: var(--muted); font-weight: 600; }
           <input id="itemDescription" placeholder="Short description">
         </div>
       </div>
+
       <button class="btn primary" type="submit" id="menuSubmit">Add Item</button>
       <button class="btn secondary" type="button" id="cancelEdit" hidden>Cancel Edit</button>
     </form>
@@ -293,9 +316,11 @@ th { color: var(--muted); font-weight: 600; }
   </div>
 </section>
 
+<!-- RESERVATIONS -->
 <section class="page" id="reservations">
   <h1 class="page-heading">Reservations</h1>
   <p class="subtitle">Manage customer reservation requests.</p>
+
   <div class="panel">
     <h3>Reservation List</h3>
     <div class="table-wrap">
@@ -307,6 +332,7 @@ th { color: var(--muted); font-weight: 600; }
   </div>
 </section>
 
+<!-- REVIEWS -->
 <section class="page" id="reviews">
   <h1 class="page-heading">Customer Reviews</h1>
   <p class="subtitle">Review and moderate customer feedback.</p>
@@ -329,6 +355,7 @@ th { color: var(--muted); font-weight: 600; }
   </div>
 </section>
 
+<!-- SETTINGS -->
 <section class="page" id="settings">
   <h1 class="page-heading">Settings</h1>
   <p class="subtitle">Manage the demo café information.</p>
@@ -403,7 +430,10 @@ let reviews = loadData("bb_admin_reviews", [
 ]);
 
 let settings = loadData("bb_admin_settings", {
-  name:"Brew & Bite", email:"", phone:"", address:""
+  name:"Brew & Bite",
+  email:"",
+  phone:"",
+  address:""
 });
 
 function persist() {
@@ -415,7 +445,11 @@ function persist() {
 
 function safe(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[char]);
 }
 
@@ -423,9 +457,10 @@ function statusTag(status) {
   return '<span class="status ' + safe(status) + '">' + safe(status) + '</span>';
 }
 
-/* WORKING SIDEBAR NAVIGATION */
+/* SIDEBAR NAVIGATION */
 function showPage(pageId) {
   const target = $(pageId);
+
   if (!target || !target.classList.contains("page")) return;
 
   document.querySelectorAll(".page").forEach(page => {
@@ -438,12 +473,15 @@ function showPage(pageId) {
 
   target.classList.add("active");
 
-  const activeButton = document.querySelector('.nav-btn[data-page="' + pageId + '"]');
+  const activeButton = document.querySelector(
+    '.nav-btn[data-page="' + pageId + '"]'
+  );
+
   $("topTitle").textContent = activeButton
     ? activeButton.textContent.trim().replace(/^[⌂☕▣★⚙]\s*/, "")
     : "Dashboard";
 
-  window.scrollTo({top:0, behavior:"smooth"});
+  window.scrollTo({top:0,behavior:"smooth"});
   renderAll();
 }
 
@@ -455,19 +493,24 @@ document.querySelectorAll(".nav-btn").forEach(button => {
 
 /* MENU */
 function renderMenu() {
-  $("menuTable").innerHTML = menu.length ? menu.map(item => `
-    <tr>
-      <td><strong>${safe(item.name)}</strong><br><small>${safe(item.description)}</small></td>
-      <td>${safe(item.category)}</td>
-      <td>₱${Number(item.price).toFixed(2)}</td>
-      <td>
-        <div class="actions">
-          <button class="btn secondary" data-action="edit-menu" data-id="${item.id}">Edit</button>
-          <button class="btn danger" data-action="delete-menu" data-id="${item.id}">Delete</button>
-        </div>
-      </td>
-    </tr>
-  `).join("") : '<tr><td colspan="4" class="empty">No menu items yet.</td></tr>';
+  $("menuTable").innerHTML = menu.length
+    ? menu.map(item => `
+      <tr>
+        <td>
+          <strong>${safe(item.name)}</strong><br>
+          <small>${safe(item.description)}</small>
+        </td>
+        <td>${safe(item.category)}</td>
+        <td>₱${Number(item.price).toFixed(2)}</td>
+        <td>
+          <div class="actions">
+            <button class="btn secondary" data-action="edit-menu" data-id="${item.id}">Edit</button>
+            <button class="btn danger" data-action="delete-menu" data-id="${item.id}">Delete</button>
+          </div>
+        </td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="4" class="empty">No menu items yet.</td></tr>';
 }
 
 function resetMenuForm() {
@@ -482,6 +525,7 @@ $("menuForm").addEventListener("submit", function(event) {
   event.preventDefault();
 
   const id = $("menuEditId").value;
+
   const item = {
     id: id ? Number(id) : Date.now(),
     name: $("itemName").value.trim(),
@@ -496,7 +540,9 @@ $("menuForm").addEventListener("submit", function(event) {
   }
 
   if (id) {
-    menu = menu.map(existing => existing.id === Number(id) ? item : existing);
+    menu = menu.map(existing =>
+      existing.id === Number(id) ? item : existing
+    );
   } else {
     menu.push(item);
   }
@@ -504,12 +550,13 @@ $("menuForm").addEventListener("submit", function(event) {
   persist();
   resetMenuForm();
   renderAll();
+
   alert(id ? "Menu item updated!" : "Menu item added!");
 });
 
 $("cancelEdit").addEventListener("click", resetMenuForm);
 
-/* RESERVATIONS AND REVIEWS: BUTTON ACTIONS */
+/* RESERVATION AND REVIEW ACTIONS */
 document.addEventListener("click", function(event) {
   const button = event.target.closest("[data-action]");
   if (!button) return;
@@ -526,15 +573,18 @@ document.addEventListener("click", function(event) {
     $("itemPrice").value = item.price;
     $("itemCategory").value = item.category;
     $("itemDescription").value = item.description;
+
     $("menuFormTitle").textContent = "Edit Menu Item";
     $("menuSubmit").textContent = "Save Changes";
     $("cancelEdit").hidden = false;
+
     showPage("menu");
     $("menuForm").scrollIntoView({behavior:"smooth"});
   }
 
   if (action === "delete-menu") {
     if (!confirm("Delete this menu item?")) return;
+
     menu = menu.filter(item => item.id !== id);
     persist();
     renderAll();
@@ -543,6 +593,7 @@ document.addEventListener("click", function(event) {
   if (action === "reservation-status") {
     const reservation = reservations.find(item => item.id === id);
     if (!reservation) return;
+
     reservation.status = button.dataset.status;
     persist();
     renderAll();
@@ -551,72 +602,59 @@ document.addEventListener("click", function(event) {
   if (action === "review-status") {
     const review = reviews.find(item => item.id === id);
     if (!review) return;
+
     review.status = button.dataset.status;
-    persist();
-    renderAll();
-  }
-
-  if (action === "reset-reservations") {
-    if (!confirm("Restore the sample reservations?")) return;
-    reservations = [
-      {id:1,name:"Alex Morgan",date:"2026-12-10",guests:2,status:"Pending"},
-      {id:2,name:"Samantha Lee",date:"2026-12-11",guests:4,status:"Confirmed"},
-      {id:3,name:"Daniel Reyes",date:"2026-12-12",guests:3,status:"Pending"}
-    ];
-    persist();
-    renderAll();
-  }
-
-  if (action === "reset-reviews") {
-    if (!confirm("Restore the sample reviews?")) return;
-    reviews = [
-      {id:1,name:"Alex Morgan",rating:5,comment:"Great coffee and friendly service!",status:"Approved"},
-      {id:2,name:"Samantha Lee",rating:4,comment:"Lovely atmosphere and good pastries.",status:"Approved"},
-      {id:3,name:"Daniel Reyes",rating:5,comment:"Definitely coming back!",status:"Pending"},
-      {id:4,name:"Jamie Cruz",rating:3,comment:"Good coffee, but a little busy.",status:"Pending"}
-    ];
     persist();
     renderAll();
   }
 });
 
+/* RESERVATIONS */
 function renderReservations() {
-  $("reservationTable").innerHTML = reservations.length ? reservations.map(item => `
-    <tr>
-      <td>${safe(item.name)}</td>
-      <td>${safe(item.date)}</td>
-      <td>${safe(item.guests)}</td>
-      <td>${statusTag(item.status)}</td>
-      <td>
-        <div class="actions">
-          <button class="btn success" data-action="reservation-status" data-status="Confirmed" data-id="${item.id}">Confirm</button>
-          <button class="btn danger" data-action="reservation-status" data-status="Rejected" data-id="${item.id}">Reject</button>
-          <button class="btn secondary" data-action="reservation-status" data-status="Pending" data-id="${item.id}">Reset</button>
-        </div>
-      </td>
-    </tr>
-  `).join("") : '<tr><td colspan="5" class="empty">No reservations yet.</td></tr>';
+  $("reservationTable").innerHTML = reservations.length
+    ? reservations.map(item => `
+      <tr>
+        <td>${safe(item.name)}</td>
+        <td>${safe(item.date)}</td>
+        <td>${safe(item.guests)}</td>
+        <td>${statusTag(item.status)}</td>
+        <td>
+          <div class="actions">
+            <button class="btn success" data-action="reservation-status" data-status="Confirmed" data-id="${item.id}">Confirm</button>
+            <button class="btn danger" data-action="reservation-status" data-status="Rejected" data-id="${item.id}">Reject</button>
+            <button class="btn secondary" data-action="reservation-status" data-status="Pending" data-id="${item.id}">Reset</button>
+          </div>
+        </td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="5" class="empty">No reservations yet.</td></tr>';
 }
 
+/* REVIEWS */
 function renderReviews() {
-  $("reviewTable").innerHTML = reviews.length ? reviews.map(item => `
-    <tr>
-      <td>${safe(item.name)}</td>
-      <td><span class="rating">${"★".repeat(item.rating)}${"☆".repeat(5-item.rating)}</span></td>
-      <td>${safe(item.comment)}</td>
-      <td>${statusTag(item.status)}</td>
-      <td>
-        <div class="actions">
-          <button class="btn success" data-action="review-status" data-status="Approved" data-id="${item.id}">Approve</button>
-          <button class="btn danger" data-action="review-status" data-status="Rejected" data-id="${item.id}">Reject</button>
-          <button class="btn secondary" data-action="review-status" data-status="Pending" data-id="${item.id}">Reset</button>
-        </div>
-      </td>
-    </tr>
-  `).join("") : '<tr><td colspan="5" class="empty">No reviews yet.</td></tr>';
+  $("reviewTable").innerHTML = reviews.length
+    ? reviews.map(item => `
+      <tr>
+        <td>${safe(item.name)}</td>
+        <td>
+          <span class="rating">${"★".repeat(item.rating)}${"☆".repeat(5-item.rating)}</span>
+        </td>
+        <td>${safe(item.comment)}</td>
+        <td>${statusTag(item.status)}</td>
+        <td>
+          <div class="actions">
+            <button class="btn success" data-action="review-status" data-status="Approved" data-id="${item.id}">Approve</button>
+            <button class="btn danger" data-action="review-status" data-status="Rejected" data-id="${item.id}">Reject</button>
+            <button class="btn secondary" data-action="review-status" data-status="Pending" data-id="${item.id}">Reset</button>
+          </div>
+        </td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="5" class="empty">No reviews yet.</td></tr>';
 
   const approved = reviews.filter(item => item.status === "Approved");
   const pending = reviews.filter(item => item.status === "Pending");
+
   const average = approved.length
     ? approved.reduce((sum,item) => sum + Number(item.rating), 0) / approved.length
     : 0;
@@ -627,14 +665,15 @@ function renderReviews() {
   $("averageRating").textContent = average.toFixed(1) + " ★";
 }
 
-function renderDashboard(m {
+/* DASHBOARD */
+function renderDashboard() {
   const approved = reviews.filter(item => item.status === "Approved");
+
   const average = approved.length
     ? approved.reduce((sum,item) => sum + Number(item.rating), 0) / approved.length
     : 0;
 
-  
-menu.length;
+  $("statMenu").textContent = menu.length;
   $("statReservations").textContent = reservations.length;
   $("statReviews").textContent = reviews.length;
   $("statRating").textContent = average.toFixed(1) + " ★";
@@ -656,17 +695,8 @@ menu.length;
   `).join("");
 }
 
-function renderAll() {
-  renderMenu();
-  renderReservations();
-  renderReviews();
-  renderDashboard();
-}
-
-renderSettings();
-renderAll();
-
-})();
-</script>
-</body>
-</html>
+/* SETTINGS */
+function renderSettings() {
+  $("cafeName").value = settings.name || "Brew & Bite";
+  $("cafeEmail").value = settings.email || "";
+  $("cafePhone").
