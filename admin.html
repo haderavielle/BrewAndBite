@@ -2,944 +2,635 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Brew & Bite café management dashboard.">
-  <title>Admin Dashboard | Brew & Bite</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --cream: #f8f4ed;
-      --white: #fffdf9;
-      --brown: #4a3025;
-      --dark: #291b15;
-      --gold: #c58d3c;
-      --muted: #85776d;
-      --border: #e8ded2;
-      --green: #4c7951;
-      --red: #a84d42;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--cream);
-      color: var(--dark);
-    }
-
-    button, input, select, textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    .layout {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    /* SIDEBAR */
-
-    .sidebar {
-      width: 245px;
-      background: var(--dark);
-      color: white;
-      padding: 28px 18px;
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      font-weight: 700;
-      padding: 0 12px;
-      margin-bottom: 8px;
-    }
-
-    .brand span {
-      color: var(--gold);
-    }
-
-    .sidebar-subtitle {
-      color: #b8a99c;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 0 12px;
-      margin-bottom: 38px;
-    }
-
-    .nav-label {
-      color: #9f8e80;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      padding: 0 12px;
-      margin-bottom: 12px;
-    }
-
-    .nav-menu {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      color: #d0c1b4;
-      padding: 13px 12px;
-      border-radius: 8px;
-      text-align: left;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: .2s;
-    }
-
-    .nav-item:hover,
-    .nav-item.active {
-      background: #49352a;
-      color: white;
-    }
-
-    .nav-item.active {
-      border-left: 3px solid var(--gold);
-    }
-
-    .nav-icon {
-      width: 20px;
-      text-align: center;
-      font-size: 16px;
-    }
-
-    .sidebar-bottom {
-      margin-top: auto;
-      padding-top: 30px;
-    }
-
-    .sidebar-bottom a {
-      display: block;
-      color: #d0c1b4;
-      font-size: 12px;
-      padding: 12px;
-    }
-
-    .sidebar-bottom a:hover {
-      color: white;
-    }
-
-    /* MAIN */
-
-    .main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .topbar {
-      min-height: 76px;
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 35px;
-      gap: 15px;
-    }
-
-    .topbar h2 {
-      font-family: 'Playfair Display', serif;
-      color: var(--brown);
-      font-size: 22px;
-    }
-
-    .topbar p {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .admin-profile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .avatar {
-      width: 36px;
-      height: 36px;
-      background: #f1e4d2;
-      color: var(--brown);
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      font-weight: 700;
-    }
-
-    .content {
-      padding: 32px 35px;
-      max-width: 1450px;
-      margin: auto;
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .page-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 25px;
-      flex-wrap: wrap;
-    }
-
-    .page-heading h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 29px;
-      color: var(--brown);
-    }
-
-    .page-heading p {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 5px;
-    }
-
-    /* BUTTONS */
-
-    .btn {
-      border: none;
-      padding: 11px 17px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .btn-primary {
-      background: var(--brown);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--gold);
-    }
-
-    .btn-light {
-      background: #f1e8dc;
-      color: var(--brown);
-    }
-
-    .btn-danger {
-      background: #f8e8e5;
-      color: var(--red);
-    }
-
-    .btn-success {
-      background: #e7f1e5;
-      color: var(--green);
-    }
-
-    .btn-small {
-      padding: 7px 10px;
-      font-size: 10px;
-    }
-
-    /* STATISTICS */
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 17px;
-      margin-bottom: 25px;
-    }
-
-    .stat-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .stat-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      font-size: 12px;
-      gap: 8px;
-    }
-
-    .stat-icon {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border-radius: 9px;
-      background: #f5ead9;
-      color: var(--gold);
-      font-size: 17px;
-    }
-
-    .stat-value {
-      font-family: 'Playfair Display', serif;
-      font-size: 30px;
-      color: var(--brown);
-      font-weight: 700;
-      margin-top: 14px;
-    }
-
-    .stat-note {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 3px;
-    }
-
-    /* PANELS */
-
-    .panel {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 23px;
-      margin-bottom: 22px;
-      min-width: 0;
-    }
-
-    .panel-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .panel-heading h3 {
-      font-family: 'Playfair Display', serif;
-      color: var(--brown);
-      font-size: 19px;
-    }
-
-    .panel-heading span {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 20px;
-    }
-
-    .activity-item {
-      display: flex;
-      gap: 13px;
-      align-items: flex-start;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .activity-item:last-child {
-      border-bottom: none;
-    }
-
-    .activity-dot {
-      width: 9px;
-      height: 9px;
-      background: var(--gold);
-      border-radius: 50%;
-      margin-top: 5px;
-      flex-shrink: 0;
-    }
-
-    .activity-item strong {
-      font-size: 12px;
-      color: var(--brown);
-    }
-
-    .activity-item p {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .welcome-box {
-      background: var(--brown);
-      color: white;
-      padding: 28px;
-      border-radius: 12px;
-      margin-bottom: 22px;
-    }
-
-    .welcome-box h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 25px;
-      margin-bottom: 8px;
-    }
-
-    .welcome-box p {
-      font-size: 12px;
-      color: #e2d3c5;
-      max-width: 500px;
-    }
-
-    /* TABLES */
-
-    .table-wrap {
-      overflow-x: auto;
-      width: 100%;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 570px;
-    }
-
-    th {
-      text-align: left;
-      padding: 12px 10px;
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    td {
-      padding: 14px 10px;
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--brown);
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .status {
-      display: inline-block;
-      padding: 5px 9px;
-      border-radius: 20px;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .status.pending {
-      background: #f8edd9;
-      color: #9a6d2c;
-    }
-
-    .status.confirmed,
-    .status.approved {
-      background: #e7f1e5;
-      color: var(--green);
-    }
-
-    .status.rejected {
-      background: #f8e8e5;
-      color: var(--red);
-    }
-
-    /* FORMS */
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .form-group {
-      margin-bottom: 17px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    .form-group label {
-      display: block;
-      color: var(--brown);
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 7px;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: #fffdf9;
-      color: var(--dark);
-      font-size: 12px;
-      outline: none;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--gold);
-    }
-
-    .form-group textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 25px 10px;
-      font-size: 12px;
-    }
-
-    /* SETTINGS */
-
-    .settings-row {
-      padding: 17px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .settings-row:last-child {
-      border-bottom: none;
-    }
-
-    .settings-row strong {
-      color: var(--brown);
-      font-size: 13px;
-    }
-
-    .settings-row p {
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 4px;
-    }
-
-    .notice {
-      background: #f8eddb;
-      border-left: 3px solid var(--gold);
-      color: #77572e;
-      padding: 14px;
-      font-size: 11px;
-      line-height: 1.7;
-      border-radius: 5px;
-      margin-bottom: 20px;
-    }
-
-    /* MOBILE */
-
-    @media(max-width: 1000px) {
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .dashboard-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media(max-width: 700px) {
-      .layout {
-        display: block;
-      }
-
-      .sidebar {
-        width: 100%;
-        padding: 17px 14px;
-      }
-
-      .brand {
-        text-align: center;
-        margin-bottom: 3px;
-      }
-
-      .sidebar-subtitle {
-        text-align: center;
-        margin-bottom: 17px;
-      }
-
-      .nav-label,
-      .sidebar-bottom {
-        display: none;
-      }
-
-      .nav-menu {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-      }
-
-      .nav-item {
-        justify-content: center;
-        flex-direction: column;
-        text-align: center;
-        gap: 4px;
-        padding: 10px 4px;
-        font-size: 10px;
-      }
-
-      .nav-icon {
-        font-size: 17px;
-      }
-
-      .topbar {
-        padding: 14px 18px;
-      }
-
-      .content {
-        padding: 23px 16px;
-      }
-
-      .page-heading h1 {
-        font-size: 25px;
-      }
-
-      .stats-grid {
-        gap: 10px;
-      }
-
-      .stat-card {
-        padding: 16px;
-      }
-
-      .stat-value {
-        font-size: 25px;
-      }
-
-      .panel {
-        padding: 17px;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .form-group.full {
-        grid-column: auto;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew & Bite | Admin Dashboard</title>
+
+<style>
+:root {
+  --brown: #563b2b;
+  --dark: #302016;
+  --cream: #f8f2e9;
+  --gold: #c69a55;
+  --white: #fff;
+  --muted: #89796d;
+  --border: #eadfd2;
+  --green: #427a55;
+  --red: #b34b42;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 245px;
+  background: var(--dark);
+  color: white;
+  padding: 28px 17px;
+  flex-shrink: 0;
+}
+.brand {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  color: #e6bd7d;
+  margin: 0 10px 8px;
+}
+.brand-sub {
+  color: #c9b7a6;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 0 10px 35px;
+}
+.nav-label {
+  color: #b5a08c;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin: 22px 10px 10px;
+}
+.nav-btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  color: #e9dfd5;
+  background: transparent;
+  text-align: left;
+  padding: 14px 13px;
+  border-radius: 8px;
+  margin: 5px 0;
+  font-size: 14px;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: #60432e;
+  color: #f1c987;
+}
+.main { flex: 1; min-width: 0; }
+.topbar {
+  background: white;
+  padding: 20px 30px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.topbar h2 { margin: 0; font-family: Georgia, serif; }
+.topbar small { color: var(--muted); }
+.content { padding: 30px; max-width: 1250px; margin: auto; }
+.page { display: none; }
+.page.active { display: block; }
+.page-heading { margin: 0 0 7px; font: 30px Georgia, serif; }
+.subtitle { color: var(--muted); margin: 0 0 25px; font-size: 14px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+.stat, .panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 21px;
+}
+.stat small { color: var(--muted); }
+.stat h2 { font-size: 29px; margin: 12px 0 0; color: var(--brown); }
+.panel { margin-bottom: 22px; }
+.panel h3 { margin: 0 0 18px; font: 21px Georgia, serif; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 550px; }
+th, td {
+  text-align: left;
+  padding: 13px 11px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+th { color: var(--muted); font-weight: 600; }
+.btn {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 15px;
+  font-size: 13px;
+  margin: 3px;
+}
+.primary { background: var(--brown); color: white; }
+.primary:hover { background: var(--dark); }
+.secondary { background: #eee4d8; color: var(--brown); }
+.danger { background: #f8e4e1; color: var(--red); }
+.success { background: #e2f0e5; color: var(--green); }
+.actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  background: #eee4d8;
+}
+.status.Approved, .status.Confirmed { background: #e2f0e5; color: var(--green); }
+.status.Pending { background: #fff0d7; color: #946522; }
+.status.Rejected { background: #f8e4e1; color: var(--red); }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; margin-bottom: 7px; }
+.field input, .field textarea, .field select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 7px;
+  padding: 12px;
+  outline: none;
+}
+.field input:focus, .field textarea:focus { border-color: var(--gold); }
+.field textarea { min-height: 90px; resize: vertical; }
+.empty { color: var(--muted); padding: 18px 0; }
+.note {
+  background: #fff5df;
+  border: 1px solid #eed9aa;
+  color: #745629;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.rating { color: #bd8c3e; }
+@media(max-width:850px) {
+  .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media(max-width:650px) {
+  .layout { display: block; }
+  .sidebar { width: 100%; padding: 18px 12px; }
+  .brand { font-size: 22px; }
+  .brand-sub { margin-bottom: 15px; }
+  .nav-label { margin-top: 10px; }
+  .nav-btn {
+    display: inline-block;
+    width: auto;
+    padding: 11px 12px;
+    margin: 3px 1px;
+  }
+  .topbar { padding: 17px; }
+  .content { padding: 18px 13px; }
+  .page-heading { font-size: 26px; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 
 <body>
-
 <div class="layout">
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
+<aside class="sidebar">
+  <h1 class="brand">Brew & Bite</h1>
+  <p class="brand-sub">ADMINISTRATION</p>
 
-    <div class="brand">Brew <span>&</span> Bite.</div>
-    <div class="sidebar-subtitle">Administration</div>
+  <p class="nav-label">MAIN MENU</p>
+  <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+  <button class="nav-btn" data-page="menu">☕ Menu</button>
+  <button class="nav-btn" data-page="reservations">▣ Reservations</button>
+  <button class="nav-btn" data-page="reviews">★ Reviews</button>
 
-    <div class="nav-label">Main Menu</div>
+  <p class="nav-label">PREFERENCES</p>
+  <button class="nav-btn" data-page="settings">⚙ Settings</button>
+</aside>
 
-    <nav class="nav-menu">
+<main class="main">
+<header class="topbar">
+  <h2 id="topTitle">Dashboard</h2>
+  <small>Welcome, Administrator</small>
+</header>
 
-      <button class="nav-item active" data-page="dashboard">
-        <span class="nav-icon">⌂</span>
-        Dashboard
-      </button>
+<div class="content">
 
-      <button class="nav-item" data-page="menu">
-        <span class="nav-icon">☕</span>
-        Menu
-      </button>
+<section class="page active" id="dashboard">
+  <h1 class="page-heading">Dashboard Overview</h1>
+  <p class="subtitle">Here's what's happening at Brew & Bite.</p>
 
-      <button class="nav-item" data-page="reservations">
-        <span class="nav-icon">▣</span>
-        Reservations
-      </button>
+  <div class="stats">
+    <div class="stat"><small>Menu Items</small><h2 id="statMenu">0</h2></div>
+    <div class="stat"><small>Reservations</small><h2 id="statReservations">0</h2></div>
+    <div class="stat"><small>Customer Reviews</small><h2 id="statReviews">0</h2></div>
+    <div class="stat"><small>Average Rating</small><h2 id="statRating">0.0 ★</h2></div>
+  </div>
 
-      <button class="nav-item" data-page="reviews">
-        <span class="nav-icon">★</span>
-        Reviews
-      </button>
+  <div class="note">
+    Demo dashboard: changes are stored only in this browser. They do not update the public website or send real reservations.
+  </div>
 
-      <button class="nav-item" data-page="settings">
-        <span class="nav-icon">⚙</span>
-        Settings
-      </button>
-
-    </nav>
-
-    <div class="sidebar-bottom">
-      <a href="index.html">← View Public Website</a>
+  <div class="panel">
+    <h3>Recent Reservations</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody id="recentReservations"></tbody>
+      </table>
     </div>
+  </div>
 
-  </aside>
+  <div class="panel">
+    <h3>Recent Reviews</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Rating</th><th>Status</th></tr></thead>
+        <tbody id="recentReviews"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-  <!-- MAIN CONTENT -->
-  <main class="main">
+<section class="page" id="menu">
+  <h1 class="page-heading">Menu Management</h1>
+  <p class="subtitle">Add, edit, and remove café menu items.</p>
 
-    <header class="topbar">
-      <div>
-        <h2 id="topbarTitle">Dashboard</h2>
-        <p>Brew & Bite Management System</p>
+  <div class="panel">
+    <h3 id="menuFormTitle">Add New Menu Item</h3>
+    <form id="menuForm">
+      <input type="hidden" id="menuEditId">
+      <div class="form-grid">
+        <div class="field">
+          <label for="itemName">Item Name</label>
+          <input id="itemName" required placeholder="e.g. Vanilla Latte">
+        </div>
+        <div class="field">
+          <label for="itemPrice">Price (₱)</label>
+          <input id="itemPrice" type="number" min="0" step="0.01" required placeholder="160">
+        </div>
+        <div class="field">
+          <label for="itemCategory">Category</label>
+          <select id="itemCategory">
+            <option>Coffee</option>
+            <option>Non-Coffee</option>
+            <option>Pastries</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="itemDescription">Description</label>
+          <input id="itemDescription" placeholder="Short description">
+        </div>
       </div>
+      <button class="btn primary" type="submit" id="menuSubmit">Add Item</button>
+      <button class="btn secondary" type="button" id="cancelEdit" hidden>Cancel Edit</button>
+    </form>
+  </div>
 
-      <div class="admin-profile">
-        <div class="avatar">A</div>
-        <span>Administrator</span>
+  <div class="panel">
+    <h3>All Menu Items</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead>
+        <tbody id="menuTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="reservations">
+  <h1 class="page-heading">Reservations</h1>
+  <p class="subtitle">Manage customer reservation requests.</p>
+  <div class="panel">
+    <h3>Reservation List</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Date</th><th>Guests</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="reservationTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="reviews">
+  <h1 class="page-heading">Customer Reviews</h1>
+  <p class="subtitle">Review and moderate customer feedback.</p>
+
+  <div class="stats">
+    <div class="stat"><small>Total Reviews</small><h2 id="reviewCount">0</h2></div>
+    <div class="stat"><small>Approved Reviews</small><h2 id="approvedCount">0</h2></div>
+    <div class="stat"><small>Average Rating</small><h2 id="averageRating">0.0 ★</h2></div>
+    <div class="stat"><small>Pending Reviews</small><h2 id="pendingCount">0</h2></div>
+  </div>
+
+  <div class="panel">
+    <h3>Review Moderation</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Rating</th><th>Comment</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="reviewTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <h1 class="page-heading">Settings</h1>
+  <p class="subtitle">Manage the demo café information.</p>
+
+  <div class="panel">
+    <h3>Café Information</h3>
+    <form id="settingsForm">
+      <div class="field">
+        <label for="cafeName">Café Name</label>
+        <input id="cafeName" value="Brew & Bite">
       </div>
-    </header>
+      <div class="field">
+        <label for="cafeEmail">Email Address</label>
+        <input id="cafeEmail" type="email" placeholder="hello@example.com">
+      </div>
+      <div class="field">
+        <label for="cafePhone">Phone Number</label>
+        <input id="cafePhone" placeholder="Enter phone number">
+      </div>
+      <div class="field">
+        <label for="cafeAddress">Address</label>
+        <textarea id="cafeAddress" placeholder="Enter café address"></textarea>
+      </div>
+      <button class="btn primary" type="submit">Save Settings</button>
+    </form>
+  </div>
+</section>
 
-    <div class="content">
+</div>
+</main>
+</div>
 
-      <!-- DASHBOARD PAGE -->
-      <section class="page active" id="dashboard">
+<script>
+(function () {
+"use strict";
 
-        <div class="welcome-box">
-          <h2>Welcome Back, Admin!</h2>
-          <p>Here's an overview of your Brew & Bite café. Manage your menu, reservations, and customer feedback all in one place.</p>
+const $ = id => document.getElementById(id);
+
+function loadData(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function saveData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+let menu = loadData("bb_admin_menu", [
+  {id:1,name:"Classic Latte",price:140,category:"Coffee",description:"Smooth espresso with milk"},
+  {id:2,name:"Caramel Macchiato",price:160,category:"Coffee",description:"Espresso with caramel"},
+  {id:3,name:"Americano",price:110,category:"Coffee",description:"Rich black coffee"},
+  {id:4,name:"Iced Chocolate",price:135,category:"Non-Coffee",description:"Chilled chocolate drink"},
+  {id:5,name:"Matcha Latte",price:155,category:"Non-Coffee",description:"Creamy matcha"},
+  {id:6,name:"Butter Croissant",price:95,category:"Pastries",description:"Flaky buttery pastry"}
+]);
+
+let reservations = loadData("bb_admin_reservations", [
+  {id:1,name:"Alex Morgan",date:"2026-12-10",guests:2,status:"Pending"},
+  {id:2,name:"Samantha Lee",date:"2026-12-11",guests:4,status:"Confirmed"},
+  {id:3,name:"Daniel Reyes",date:"2026-12-12",guests:3,status:"Pending"}
+]);
+
+let reviews = loadData("bb_admin_reviews", [
+  {id:1,name:"Alex Morgan",rating:5,comment:"Great coffee and friendly service!",status:"Approved"},
+  {id:2,name:"Samantha Lee",rating:4,comment:"Lovely atmosphere and good pastries.",status:"Approved"},
+  {id:3,name:"Daniel Reyes",rating:5,comment:"Definitely coming back!",status:"Pending"},
+  {id:4,name:"Jamie Cruz",rating:3,comment:"Good coffee, but a little busy.",status:"Pending"}
+]);
+
+let settings = loadData("bb_admin_settings", {
+  name:"Brew & Bite", email:"", phone:"", address:""
+});
+
+function persist() {
+  saveData("bb_admin_menu", menu);
+  saveData("bb_admin_reservations", reservations);
+  saveData("bb_admin_reviews", reviews);
+  saveData("bb_admin_settings", settings);
+}
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function statusTag(status) {
+  return '<span class="status ' + safe(status) + '">' + safe(status) + '</span>';
+}
+
+/* WORKING SIDEBAR NAVIGATION */
+function showPage(pageId) {
+  const target = $(pageId);
+  if (!target || !target.classList.contains("page")) return;
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+
+  target.classList.add("active");
+
+  const activeButton = document.querySelector('.nav-btn[data-page="' + pageId + '"]');
+  $("topTitle").textContent = activeButton
+    ? activeButton.textContent.trim().replace(/^[⌂☕▣★⚙]\s*/, "")
+    : "Dashboard";
+
+  window.scrollTo({top:0, behavior:"smooth"});
+  renderAll();
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", function () {
+    showPage(this.dataset.page);
+  });
+});
+
+/* MENU */
+function renderMenu() {
+  $("menuTable").innerHTML = menu.length ? menu.map(item => `
+    <tr>
+      <td><strong>${safe(item.name)}</strong><br><small>${safe(item.description)}</small></td>
+      <td>${safe(item.category)}</td>
+      <td>₱${Number(item.price).toFixed(2)}</td>
+      <td>
+        <div class="actions">
+          <button class="btn secondary" data-action="edit-menu" data-id="${item.id}">Edit</button>
+          <button class="btn danger" data-action="delete-menu" data-id="${item.id}">Delete</button>
         </div>
+      </td>
+    </tr>
+  `).join("") : '<tr><td colspan="4" class="empty">No menu items yet.</td></tr>';
+}
 
-        <div class="page-heading">
-          <div>
-            <h1>Overview</h1>
-            <p>Your café activity at a glance.</p>
-          </div>
+function resetMenuForm() {
+  $("menuForm").reset();
+  $("menuEditId").value = "";
+  $("menuFormTitle").textContent = "Add New Menu Item";
+  $("menuSubmit").textContent = "Add Item";
+  $("cancelEdit").hidden = true;
+}
+
+$("menuForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const id = $("menuEditId").value;
+  const item = {
+    id: id ? Number(id) : Date.now(),
+    name: $("itemName").value.trim(),
+    price: Number($("itemPrice").value),
+    category: $("itemCategory").value,
+    description: $("itemDescription").value.trim()
+  };
+
+  if (!item.name || !Number.isFinite(item.price) || item.price < 0) {
+    alert("Please enter a valid item name and price.");
+    return;
+  }
+
+  if (id) {
+    menu = menu.map(existing => existing.id === Number(id) ? item : existing);
+  } else {
+    menu.push(item);
+  }
+
+  persist();
+  resetMenuForm();
+  renderAll();
+  alert(id ? "Menu item updated!" : "Menu item added!");
+});
+
+$("cancelEdit").addEventListener("click", resetMenuForm);
+
+/* RESERVATIONS AND REVIEWS: BUTTON ACTIONS */
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+  const action = button.dataset.action;
+
+  if (action === "edit-menu") {
+    const item = menu.find(entry => entry.id === id);
+    if (!item) return;
+
+    $("menuEditId").value = item.id;
+    $("itemName").value = item.name;
+    $("itemPrice").value = item.price;
+    $("itemCategory").value = item.category;
+    $("itemDescription").value = item.description;
+    $("menuFormTitle").textContent = "Edit Menu Item";
+    $("menuSubmit").textContent = "Save Changes";
+    $("cancelEdit").hidden = false;
+    showPage("menu");
+    $("menuForm").scrollIntoView({behavior:"smooth"});
+  }
+
+  if (action === "delete-menu") {
+    if (!confirm("Delete this menu item?")) return;
+    menu = menu.filter(item => item.id !== id);
+    persist();
+    renderAll();
+  }
+
+  if (action === "reservation-status") {
+    const reservation = reservations.find(item => item.id === id);
+    if (!reservation) return;
+    reservation.status = button.dataset.status;
+    persist();
+    renderAll();
+  }
+
+  if (action === "review-status") {
+    const review = reviews.find(item => item.id === id);
+    if (!review) return;
+    review.status = button.dataset.status;
+    persist();
+    renderAll();
+  }
+
+  if (action === "reset-reservations") {
+    if (!confirm("Restore the sample reservations?")) return;
+    reservations = [
+      {id:1,name:"Alex Morgan",date:"2026-12-10",guests:2,status:"Pending"},
+      {id:2,name:"Samantha Lee",date:"2026-12-11",guests:4,status:"Confirmed"},
+      {id:3,name:"Daniel Reyes",date:"2026-12-12",guests:3,status:"Pending"}
+    ];
+    persist();
+    renderAll();
+  }
+
+  if (action === "reset-reviews") {
+    if (!confirm("Restore the sample reviews?")) return;
+    reviews = [
+      {id:1,name:"Alex Morgan",rating:5,comment:"Great coffee and friendly service!",status:"Approved"},
+      {id:2,name:"Samantha Lee",rating:4,comment:"Lovely atmosphere and good pastries.",status:"Approved"},
+      {id:3,name:"Daniel Reyes",rating:5,comment:"Definitely coming back!",status:"Pending"},
+      {id:4,name:"Jamie Cruz",rating:3,comment:"Good coffee, but a little busy.",status:"Pending"}
+    ];
+    persist();
+    renderAll();
+  }
+});
+
+function renderReservations() {
+  $("reservationTable").innerHTML = reservations.length ? reservations.map(item => `
+    <tr>
+      <td>${safe(item.name)}</td>
+      <td>${safe(item.date)}</td>
+      <td>${safe(item.guests)}</td>
+      <td>${statusTag(item.status)}</td>
+      <td>
+        <div class="actions">
+          <button class="btn success" data-action="reservation-status" data-status="Confirmed" data-id="${item.id}">Confirm</button>
+          <button class="btn danger" data-action="reservation-status" data-status="Rejected" data-id="${item.id}">Reject</button>
+          <button class="btn secondary" data-action="reservation-status" data-status="Pending" data-id="${item.id}">Reset</button>
         </div>
+      </td>
+    </tr>
+  `).join("") : '<tr><td colspan="5" class="empty">No reservations yet.</td></tr>';
+}
 
-        <div class="stats-grid">
-
-          <div class="stat-card">
-            <div class="stat-top">
-              Total Menu Items
-              <span class="stat-icon">☕</span>
-            </div>
-            <div class="stat-value" id="menuCount">0</div>
-            <div class="stat-note">Items in your menu</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-top">
-              Reservations
-              <span class="stat-icon">▣</span>
-            </div>
-            <div class="stat-value" id="reservationCount">0</div>
-            <div class="stat-note">Demo reservation records</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-top">
-              Customer Reviews
-              <span class="stat-icon">★</span>
-            </div>
-            <div class="stat-value" id="reviewCount">0</div>
-            <div class="stat-note">Demo review records</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-top">
-              Average Rating
-              <span class="stat-icon">✦</span>
-            </div>
-            <div class="stat-value" id="averageRating">0.0</div>
-            <div class="stat-note">Out of 5 stars</div>
-          </div>
-
+function renderReviews() {
+  $("reviewTable").innerHTML = reviews.length ? reviews.map(item => `
+    <tr>
+      <td>${safe(item.name)}</td>
+      <td><span class="rating">${"★".repeat(item.rating)}${"☆".repeat(5-item.rating)}</span></td>
+      <td>${safe(item.comment)}</td>
+      <td>${statusTag(item.status)}</td>
+      <td>
+        <div class="actions">
+          <button class="btn success" data-action="review-status" data-status="Approved" data-id="${item.id}">Approve</button>
+          <button class="btn danger" data-action="review-status" data-status="Rejected" data-id="${item.id}">Reject</button>
+          <button class="btn secondary" data-action="review-status" data-status="Pending" data-id="${item.id}">Reset</button>
         </div>
+      </td>
+    </tr>
+  `).join("") : '<tr><td colspan="5" class="empty">No reviews yet.</td></tr>';
 
-        <div class="dashboard-grid">
+  const approved = reviews.filter(item => item.status === "Approved");
+  const pending = reviews.filter(item => item.status === "Pending");
+  const average = approved.length
+    ? approved.reduce((sum,item) => sum + Number(item.rating), 0) / approved.length
+    : 0;
 
-          <div class="panel">
-            <div class="panel-heading">
-              <h3>Recent Reservations</h3>
-              <span>Demo records</span>
-            </div>
+  $("reviewCount").textContent = reviews.length;
+  $("approvedCount").textContent = approved.length;
+  $("pendingCount").textContent = pending.length;
+  $("averageRating").textContent = average.toFixed(1) + " ★";
+}
 
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Customer</th>
-                    <th>Date</th>
-                    <th>Guests</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="recentReservations"></tbody>
-              </table>
-            </div>
-          </div>
+function renderDashboard() {
+  const approved = reviews.filter(item => item.status === "Approved");
+  const average = approved.length
+    ? approved.reduce((sum,item) => sum + Number(item.rating), 0) / approved.length
+    : 0;
 
-          <div class="panel">
-            <div class="panel-heading">
-              <h3>Quick Activity</h3>
-            </div>
-
-            <div class="activity-item">
-              <div class="activity-dot"></div>
-              <div>
-                <strong>Menu Management</strong>
-                <p>Add, edit, or remove café products.</p>
-              </div>
-            </div>
-
-            <div class="activity-item">
-              <div class="activity-dot"></div>
-              <div>
-                <strong>Reservation Management</strong>
-                <p>Review customer booking requests.</p>
-              </div>
-            </div>
-
-            <div class="activity-item">
-              <div class="activity-dot"></div>
-              <div>
-                <strong>Customer Feedback</strong>
-                <p>Review and moderate customer comments.</p>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- MENU MANAGEMENT -->
-      <section class="page" id="menu">
-
-        <div class="page-heading">
-          <div>
-            <h1>Menu Management</h1>
-            <p>Add and manage your café products.</p>
-          </div>
-
-          <button class="btn btn-primary" id="showMenuForm">
-            + Add Menu Item
-          </button>
-        </div>
-
-        <div class="notice">
-          Demo mode: menu changes are saved in this browser only. They do not update the public menu page yet.
-        </div>
-
-        <div class="panel" id="menuFormPanel" style="display:none;">
-
-          <div class="panel-heading">
-            <h3 id="menuFormTitle">Add New Item</h3>
-            <button class="btn btn-light btn-small" id="cancelMenuForm">Close</button>
-          </div>
-
-          <form id="menuForm">
-
-            <input type="hidden" id="editMenuId">
-
-            <div class="form-grid">
-
-              <div class="form-group">
-                <label for="itemName">Item Name</label>
-                <input id="itemName" required maxlength="60" placeholder="e.g. Caramel Latte">
-              </div>
-
-              <div class="form-group">
-                <label for="itemPrice">Price (PHP)</label>
-                <input id="itemPrice" type="number" min="0" step="0.01" required placeholder="150">
-              </div>
-
-              <div class="form-group">
-                <label for="itemCategory">Category</label>
-                <select id="itemCategory" required>
-                  <option value="Coffee">Coffee</option>
-                  <option value="Non-Coffee">Non-Coffee</option>
-                  <option value="Pastries">Pastries</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="itemDescription">Description</label>
-                <input id="itemDescription" maxlength="120" placeholder="A delicious café favorite">
-              </div>
-
-            </div>
-
-            <button class="btn btn-primary" type="submit">Save Menu Item</button>
-
-          </form>
-        </div>
-
-        <div class="panel">
-          <div class="panel-heading">
-            <h3>Your Menu Items</h3>
-            <span id="menuTableCount">0 items</span>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Product</th>
-                  <th>Category</th>
-                  <th>Price</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="menuTable"></tbody>
-            </table>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- RESERVATIONS -->
-      <section class="page" id="reservations">
-
-        <div class="page-heading">
-          <div>
-            <h1>Reservations</h1>
-            <p>Manage customer booking requests.</p>
-          </div>
-        </div>
-
-        <div class="notice">
-          These are sample reservations for the dashboard demonstration. The public reservation form is not connected yet.
-        </div>
-
-        <div class="panel">
-
-          <div class="panel-heading">
-            <h3>All Reservations</h3>
-            <span id="reservationTableCount">0 bookings</span>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Customer</th>
-                  <th>Date</th>
-                  <th>Time</th>
-                  <th>Guests</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="reservatio
+  $("statMenu").textContent = m
