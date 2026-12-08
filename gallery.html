@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Brew & Bite</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #faf7f1;
+      color: #30251e;
+    }
+
+    header {
+      background: #30251e;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font: bold 25px 'Playfair Display', serif;
+      color: #e5bd82;
+      text-decoration: none;
+    }
+
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    nav a:hover, nav a.active { color: #e5bd82; }
+
+    .hero {
+      min-height: 300px;
+      background: linear-gradient(#21181199, #21181199),
+        url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=85') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .hero h1 {
+      font: 700 48px 'Playfair Display', serif;
+      margin-bottom: 10px;
+    }
+
+    .hero p { font-size: 16px; }
+
+    .gallery-section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 65px 7%;
+    }
+
+    .heading { text-align: center; margin-bottom: 40px; }
+
+    .eyebrow {
+      color: #a56c35;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h2 {
+      font: 700 34px 'Playfair Display', serif;
+      margin: 10px 0;
+    }
+
+    .heading p { color: #82766d; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-item {
+      height: 260px;
+      overflow: hidden;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      background: #eee5d8;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    .gallery-item::after {
+      content: "View Photo";
+      position: absolute;
+      inset: 0;
+      background: #21181166;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .3s;
+      font-weight: 600;
+    }
+
+    .gallery-item:hover::after { opacity: 1; }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #160f0df2;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      color: white;
+      font-size: 38px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #30251e;
+      color: #d8c9b8;
+      text-align: center;
+      padding: 25px;
+      font-size: 13px;
+    }
+
+    @media(max-width: 750px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item { height: 220px; }
+    }
+
+    @media(max-width: 600px) {
+      header { justify-content: center; }
+      nav { justify-content: center; gap: 12px; }
+      .hero h1 { font-size: 38px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item { height: 260px; }
+      h2 { font-size: 29px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">Brew & Bite</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="reservations.html">Reservations</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Our Gallery</h1>
+    <p>A little look into the Brew & Bite experience.</p>
+  </div>
+</section>
+
+<main class="gallery-section">
+  <div class="heading">
+    <span class="eyebrow">Moments & Memories</span>
+    <h2>Take a Look Around</h2>
+    <p>Good coffee, cozy spaces, and delicious little moments.</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="Cozy café interior">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Coffee being prepared">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="Iced coffee">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Fresh croissants">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85" alt="Freshly prepared latte">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85" alt="Coffee shop atmosphere">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="Hot cup of coffee">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=85" alt="Fresh cupcakes">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=900&q=85" alt="Coffee and café table">
+    </div>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="close" id="closeLightbox" aria-label="Close photo">&times;</button>
+  <img id="lightboxImage" src="" alt="Expanded gallery photo">
+</div>
+
+<footer>
+  <p>© 2026 Brew & Bite. Sample café website project.</p>
+</footer>
+
+<script>
+  const galleryItems = document.querySelectorAll('.gallery-item img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightboxImage');
+  const closeButton = document.getElementById('closeLightbox');
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightboxImage.src = '';
+  }
+
+  galleryItems.forEach(img => {
+    img.parentElement.addEventListener('click', () => {
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+
+  closeButton.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeLightbox();
+  });
+</script>
+
+</body>
+  </html>
+  
