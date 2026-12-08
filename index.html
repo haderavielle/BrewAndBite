@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Welcome to Brew & Bite — your cozy neighborhood spot for coffee, pastries, and good moments.">
+  <title>Brew & Bite | Coffee & Good Moments</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark: #211914;
+      --brown: #493326;
+      --cream: #f7f1e8;
+      --gold: #c99a62;
+      --muted: #8a796c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .announcement {
+      background: var(--dark);
+      color: #f7f1e8;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+
+    header {
+      height: 82px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #e8ded1;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .nav-button {
+      background: var(--dark);
+      color: white;
+      padding: 12px 19px;
+      border-radius: 3px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 27px;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    .hero {
+      min-height: 660px;
+      display: flex;
+      align-items: center;
+      padding: 80px 9%;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(25,17,12,.88), rgba(25,17,12,.25)),
+        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=2000&q=85')
+        center/cover no-repeat;
+    }
+
+    .hero-content { max-width: 590px; }
+
+    .eyebrow {
+      color: #e4b77f;
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 7vw, 82px);
+      line-height: 1.08;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span { color: #e4b77f; }
+
+    .hero p {
+      max-width: 450px;
+      color: #e8dfd5;
+      line-height: 1.8;
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: #211914;
+      padding: 15px 25px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border-radius: 3px;
+      transition: .25s;
+    }
+
+    .button:hover {
+      background: #e2b77f;
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid #e4b77f;
+      color: white;
+      margin-left: 10px;
+    }
+
+    .section {
+      padding: 95px 9%;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+    .section-heading .eyebrow { margin-bottom: 13px; }
+
+    .section-heading h2 {
+      font-size: clamp(32px, 4vw, 45px);
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .intro img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .intro h2 {
+      font-size: 42px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .text-link {
+      color: var(--brown);
+      font-weight: 700;
+      font-size: 13px;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 5px;
+    }
+
+    .featured {
+      background: #eee5d9;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--cream);
+      overflow: hidden;
+      border-radius: 4px;
+      transition: transform .25s;
+    }
+
+    .card:hover { transform: translateY(-6px); }
+
+    .card img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+    }
+
+    .card-content { padding: 23px; }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .experience {
+      min-height: 370px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 70px 20px;
+      background:
+        linear-gradient(rgba(31,22,16,.75), rgba(31,22,16,.75)),
+        url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85')
+        center/cover no-repeat;
+    }
+
+    .experience h2 {
+      font-size: clamp(34px, 5vw, 50px);
+      margin-bottom: 17px;
+    }
+
+    .experience p {
+      color: #e4d9cd;
+      line-height: 1.8;
+      margin-bottom: 27px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #f7f1e8;
+      padding: 55px 9% 25px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 45px;
+      margin-bottom: 40px;
+    }
+
+    footer h3 {
+      font-size: 23px;
+      margin-bottom: 15px;
+    }
+
+    footer p, footer a {
+      color: #b9aa9d;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    footer h4 {
+      margin-bottom: 13px;
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .copyright {
+      border-top: 1px solid #493a30;
+      padding-top: 22px;
+      text-align: center;
+      color: #99897c;
+      font-size: 11px;
+    }
+
+    @media(max-width: 850px) {
+      header { padding: 0 5%; }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        padding: 25px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        border-bottom: 1px solid #e8ded1;
+      }
+
+      nav.active { display: flex; }
+
+      .menu-toggle { display: block; }
+
+      .hero {
+        min-height: 590px;
+        padding: 65px 7%;
+        background-position: 60% center;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .intro img { height: 330px; }
+
+      .cards { grid-template-columns: 1fr 1fr; }
+
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width: 550px) {
+      .hero { min-height: 560px; }
+
+      .hero h1 { font-size: 49px; }
+
+      .button {
+        padding: 14px 17px;
+        font-size: 10px;
+      }
+
+      .button-outline { margin-left: 5px; }
+
+      .section { padding: 70px 7%; }
+
+      .intro h2 { font-size: 35px; }
+
+      .cards { grid-template-columns: 1fr; }
+
+      .card img { height: 260px; }
+
+      .footer-content { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    GOOD COFFEE. GOOD FOOD. GOOD MOMENTS.
+  </div>
+
+  <header>
+    <a href="index.html" class="logo">Brew <span>&</span> Bite.</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <nav id="navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="reservations.html">Reservations</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="contact.html">Contact</a>
+      <a href="reservations.html" class="nav-button">Book a Table</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Welcome to Brew & Bite</div>
+        <h1>Your daily dose of <span>coffee</span> & comfort.</h1>
+        <p>
+          From freshly brewed coffee to delicious little bites,
+          discover your new favorite place to slow down and enjoy the moment.
+        </p>
+        <a href="menu.html" class="button">EXPLORE OUR MENU</a>
+        <a href="about.html" class="button button-outline">OUR STORY</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="intro">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85"
+          alt="Freshly brewed coffee on a café table"
+        >
+
+        <div>
+          <div class="eyebrow">A little about us</div>
+          <h2>More than coffee. It's a feeling.</h2>
+          <p>
+            Brew & Bite is imagined as a cozy neighborhood café
+            where every cup brings a little comfort and every bite
+            makes the day better.
+          </p>
+          <p>
+            Whether you're catching up with friends, taking a quiet
+            break, or getting things done, there's always a place for you here.
+          </p>
+          <a href="about.html" class="text-link">DISCOVER OUR STORY →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section featured">
+      <div class="section-heading">
+        <div class="eyebrow">Made for your cravings</div>
+        <h2>Our favorites</h2>
+        <p>A few delicious reasons to make Brew & Bite part of your day.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85"
+            alt="Iced coffee"
+          >
+          <div class="card-content">
+            <h3>Iced Coffee</h3>
+            <p>Cool, refreshing, and ready to brighten your day.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85"
+            alt="Freshly made cappuccino"
+          >
+          <div class="card-content">
+            <h3>Classic Cappuccino</h3>
+            <p>A comforting coffee classic with a creamy finish.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85"
+            alt="Fresh bakery pastries"
+          >
+          <div class="card-content">
+            <h3>Freshly Baked</h3>
+            <p>Sweet little treats made for your coffee break.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience">
+      <div>
+        <div class="eyebrow">Your table is waiting</div>
+        <h2>Make room for a good moment.</h2>
+        <p>Good coffee tastes even better when shared.</p>
+        <a href="reservations.html" class="button">RESERVE A TABLE</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <h3>Brew <span style="color:#c99a62">&</span> Bite.</h3>
+        <p>Your cozy corner for coffee, comfort, and delicious bites.</p>
+      </div>
+
+      <div>
+        <h4>EXPLORE</h4>
+        <div class="footer-links">
+          <a href="about.html">About Us</a>
+          <a href="menu.html">Our Menu</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="reviews.html">Reviews</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>GET IN TOUCH</h4>
+        <div class="footer-links">
+          <a href="reservations.html">Reservations</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="contact.html">Find Us</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 Brew & Bite. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navigation = document.getElementById('navigation');
+
+    menuToggle.addEventListener('click', () => {
+      navigation.classList.toggle('active');
+    });
+
+    navigation.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navigation.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+  </html>
+  
