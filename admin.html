@@ -627,10 +627,46 @@ function renderReviews() {
   $("averageRating").textContent = average.toFixed(1) + " ★";
 }
 
-function renderDashboard() {
+function renderDashboard(m {
   const approved = reviews.filter(item => item.status === "Approved");
   const average = approved.length
     ? approved.reduce((sum,item) => sum + Number(item.rating), 0) / approved.length
     : 0;
 
-  $("statMenu").textContent = m
+  
+menu.length;
+  $("statReservations").textContent = reservations.length;
+  $("statReviews").textContent = reviews.length;
+  $("statRating").textContent = average.toFixed(1) + " ★";
+
+  $("recentReservations").innerHTML = reservations.slice(0,5).map(item => `
+    <tr>
+      <td>${safe(item.name)}</td>
+      <td>${safe(item.date)}</td>
+      <td>${statusTag(item.status)}</td>
+    </tr>
+  `).join("");
+
+  $("recentReviews").innerHTML = reviews.slice(0,5).map(item => `
+    <tr>
+      <td>${safe(item.name)}</td>
+      <td>${item.rating} ★</td>
+      <td>${statusTag(item.status)}</td>
+    </tr>
+  `).join("");
+}
+
+function renderAll() {
+  renderMenu();
+  renderReservations();
+  renderReviews();
+  renderDashboard();
+}
+
+renderSettings();
+renderAll();
+
+})();
+</script>
+</body>
+</html>
