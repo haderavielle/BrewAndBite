@@ -438,6 +438,15 @@ th { color:var(--muted); font-weight:600; }
 (function () {
 "use strict";
 
+  const SUPABASE_URL = "https://kjygjnizqiaxqzupmuaw.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_SQMga4vyFjZRBDpvI_3hvg_SGzADqE6";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const $ = id => document.getElementById(id);
 
 function loadData(key, fallback) {
