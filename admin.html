@@ -699,4 +699,35 @@ function renderDashboard() {
 function renderSettings() {
   $("cafeName").value = settings.name || "Brew & Bite";
   $("cafeEmail").value = settings.email || "";
-  $("cafePhone").
+  $("cafePhone").value = settings.phone || "";
+  $("cafeAddress").value = settings.address || "";
+}
+
+$("settingsForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  settings = {
+    name: $("cafeName").value.trim() || "Brew & Bite",
+    email: $("cafeEmail").value.trim(),
+    phone: $("cafePhone").value.trim(),
+    address: $("cafeAddress").value.trim()
+  };
+
+  persist();
+  alert("Settings saved successfully!");
+});
+
+function renderAll() {
+  renderDashboard();
+  renderMenu();
+  renderReservations();
+  renderReviews();
+}
+
+renderSettings();
+renderAll();
+
+})();
+</script>
+</body>
+</html>
