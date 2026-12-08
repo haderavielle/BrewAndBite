@@ -162,6 +162,11 @@
 
     .submit-btn:hover { background: #30251e; }
 
+    .submit-btn:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
     .notice {
       font-size: 11px;
       color: #82766d;
@@ -169,14 +174,22 @@
       margin-top: 13px;
     }
 
-    .success {
+    .message {
       display: none;
-      background: #e5f2e7;
-      color: #245a32;
       border-radius: 8px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 20px;
       font-size: 14px;
+    }
+
+    .success {
+      background: #e5f2e7;
+      color: #245a32;
+    }
+
+    .error {
+      background: #fbe8e5;
+      color: #922d24;
     }
 
     footer {
@@ -241,9 +254,9 @@
     <div class="info">
       <h3>Before You Book</h3>
       <p>
-        This is a sample reservation form for a demonstration
-        website. Submissions are not sent to a real café.
-        A real booking system will be connected later.
+        This is a sample café website. Reservation requests submitted
+        here are saved in the demonstration database and can be
+        managed through the admin dashboard.
       </p>
     </div>
   </div>
@@ -252,10 +265,14 @@
     <span class="eyebrow">Book With Us</span>
     <h2>Reservation Details</h2>
 
-    <div class="success" id="successMessage" role="status" aria-live="polite">
-      <strong>Request submitted!</strong>
-      <p>Your demo reservation request has been received on this page.
-      No real booking has been created.</p>
+    <div class="message success" id="successMessage" role="status" aria-live="polite">
+      <strong>Request submitted successfully!</strong>
+      <p>Your reservation request has been received and is waiting for confirmation.</p>
+    </div>
+
+    <div class="message error" id="errorMessage" role="alert" aria-live="assertive">
+      <strong>Something went wrong.</strong>
+      <p id="errorText">Please try again.</p>
     </div>
 
     <form id="reservationForm">
@@ -268,6 +285,11 @@
       <div class="field">
         <label for="email">Email Address *</label>
         <input type="email" id="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required>
       </div>
 
       <div class="two-columns">
@@ -315,10 +337,12 @@
         <textarea id="requests" placeholder="Any special requests? (Optional)"></textarea>
       </div>
 
-      <button type="submit" class="submit-btn">Submit Reservation Request</button>
+      <button type="submit" class="submit-btn" id="submitButton">
+        Submit Reservation Request
+      </button>
 
       <p class="notice">
-        * Required fields. Demo only — no actual reservation is made.
+        * Required fields. Your request will be saved as Pending until reviewed.
       </p>
 
     </form>
@@ -330,9 +354,25 @@
   <p>© 2026 Brew & Bite. Sample café website project.</p>
 </footer>
 
-<script>
-  const dateInput = document.getElementById('date');
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+  const SUPABASE_URL = 'https://kjygjnizqiaxqzupmuaw.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_SQMga4vyFjZRBDpvI_3hvg_SGzADqE6';
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const dateInput = document.getElementById('date');
+  const form = document.getElementById('reservationForm');
+  const submitButton = document.getElementById('submitButton');
+  const successMessage = document.getElementById('successMessage');
+  const errorMessage = document.getElementById('errorMessage');
+  const errorText = document.getElementById('errorText');
+
+  // Set today's date as the earliest selectable date.
   const today = new Date();
   const localToday = new Date(
     today.getTime() - today.getTimezoneOffset() * 60000
@@ -340,19 +380,64 @@
 
   dateInput.min = localToday;
 
-  document.getElementById('reservationForm').addEventListener('submit', function(event) {
+  form.addEventListener('submit', async function(event) {
     event.preventDefault();
 
-    document.getElementById('successMessage').style.display = 'block';
-    this.reset();
+    successMessage.style.display = 'none';
+    errorMessage.style.display = 'none';
 
-    document.getElementById('successMessage').scrollIntoView({
-      behavior: 'smooth',
-      block: 'center'
-    });
+    submitButton.disabled = true;
+    submitButton.textContent = 'Submitting...';
+
+    const reservation = {
+      customer_name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      reservation_date: document.getElementById('date').value,
+      reservation_time: document.getElementById('time').value,
+      guests: Number(document.getElementById('guests').value),
+      special_request: document.getElementById('requests').value.trim(),
+      status: 'Pending'
+    };
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('reservations')
+        .insert([reservation])
+        .select();
+
+      if (error) {
+        throw error;
+      }
+
+      successMessage.style.display = 'block';
+      form.reset();
+
+      successMessage.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+    } catch (error) {
+      console.error('Reservation submission error:', error);
+
+      errorText.textContent =
+        error.message || 'Unable to submit your reservation. Please try again.';
+
+      errorMessage.style.display = 'block';
+
+      errorMessage.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Submit Reservation Request';
+    }
   });
 </script>
 
 </body>
-        </html>
-        
+  </html>
+  
